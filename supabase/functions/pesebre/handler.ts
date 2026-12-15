@@ -189,7 +189,8 @@ export function crearServidor(db: Db, sal: string, extra: string[] = []) {
       if (crudo.length > 20_000) throw new ErrorApi(413, 'Envío demasiado grande.');
       let b: unknown;
       try { b = JSON.parse(crudo); } catch { throw new ErrorApi(400, 'Envío inválido.'); }
-      const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'sin-ip';
+      // cf-connecting-ip lo pone la red de Supabase y el visitante no lo puede falsear.
+      const ip = req.headers.get('cf-connecting-ip') || (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'sin-ip';
       return json(200, await manejar(db, b, { ipHash: await sha256(sal + ip), clave: req.headers.get('x-clave') ?? '' }));
     } catch (e) {
       if (e instanceof ErrorApi) return json(e.status, { error: e.message, campo: e.campo });
