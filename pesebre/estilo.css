@@ -6,7 +6,7 @@
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;background:var(--crema)}
 body{color:var(--tinta);font-family:var(--sans);font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .aviso{background:var(--tinta);color:var(--crema);text-align:center;font-size:.76rem;padding:7px 14px}
 .marca{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;text-decoration:none;font-family:var(--titulo);letter-spacing:.08em;font-size:.95rem}
@@ -65,3 +65,42 @@ footer a{margin:0 8px}
 .fijo .boton{padding:13px 20px}
 @media(min-width:860px){.fijo{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fijo{transition:none}}
+
+/* Landing: mismo diseño que el link-in-bio del sorteo (escena, marca y tarjetas). */
+@font-face{font-family:'Ephesis';font-weight:400;font-display:swap;src:url(/pesebre/fuentes/ephesis.woff2) format('woff2')}
+.landing{background:transparent;min-height:100svh}
+.escena{position:fixed;inset:0;z-index:-2;background:var(--marfil) url(/pesebre/img/escena.webp) 0 0/cover no-repeat}
+.escena::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 62% 70% at 50% 34%,rgba(246,239,227,.55),transparent 72%)}
+.portada{text-align:center;padding:26px 16px 22px}
+.portada a{text-decoration:none;display:block}
+.portada .logo{width:clamp(120px,34vw,164px);height:auto;margin:0 auto 12px;filter:drop-shadow(0 6px 14px rgba(120,84,24,.18))}
+.portada .nombre{display:block;font-family:var(--titulo);font-weight:500;font-size:clamp(1.72rem,8.1vw,2.6rem);line-height:1;white-space:nowrap}
+.portada .nombre small{font-size:.8em}
+.lema{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;font-size:clamp(.62rem,2.7vw,.74rem);font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:var(--suave)}
+.lema::before,.lema::after{content:'';flex:0 0 clamp(14px,6vw,36px);height:1px;background:currentColor;opacity:.55}
+.landing main{width:min(100% - 32px,560px);margin:0 auto;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.landing section{padding:26px 20px}
+.landing .tarjeta,.landing .gracias{background:rgba(250,245,236,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(179,126,44,.55);border-radius:18px;box-shadow:0 14px 30px -18px rgba(43,36,22,.5)}
+.landing .destacada{text-align:center;padding:0 20px 22px;overflow:hidden}
+.destacada .foto{width:calc(100% + 40px);max-width:none;margin:0 -20px;height:min(52svh,480px);object-fit:contain;background:#e9dfcd}
+.pie-foto{font-size:.7rem;color:var(--suave);margin:8px 0 16px}
+.landing h1{font-size:clamp(1.9rem,8vw,2.6rem)}
+.destacada .bajada{font-family:var(--serif);font-weight:500;font-size:clamp(1.14rem,4.7vw,1.32rem);color:var(--suave);margin:12px 0 18px}
+.landing .interes{padding:14px 0 0;scroll-margin-top:8px}
+.landing form{background:rgba(250,245,236,.93);border-color:rgba(179,126,44,.55)}
+.landing .sobre{letter-spacing:.24em}
+.landing .galeria{grid-template-columns:repeat(2,1fr);gap:10px}
+.landing .galeria figure:nth-child(3){grid-column:1/-1}
+.landing .galeria figure:nth-child(3) img{aspect-ratio:16/11}
+blockquote{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.25;text-align:center;margin:20px 6px}
+blockquote cite{display:block;font:300 .76rem var(--sans);color:var(--suave);margin-top:8px}
+.fuentes{font-size:.76rem;color:var(--suave);margin-top:14px}
+.landing footer{margin-top:22px;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(246,239,227,.9),transparent 75%)}
+footer .cierre{font-family:'Ephesis',cursive;font-size:clamp(1.9rem,8.4vw,2.4rem);line-height:1.05;color:#3A3222;margin-bottom:14px}
+@media(min-width:720px){.escena{background-position:50% 22%}}
+@media(min-width:860px){.landing main{width:600px}}
+.prueba{margin:4px 0 12px}
+.prueba img{width:100%;height:auto;border-radius:12px}
+.landing .galeria figure:nth-child(3),.landing .galeria figure:nth-child(4){grid-column:1/-1}
+.landing .galeria figure:nth-child(3) img,.landing .galeria figure:nth-child(4) img{aspect-ratio:3/2}
+.destacada .foto{object-fit:cover;height:auto;aspect-ratio:4/5}
