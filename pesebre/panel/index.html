@@ -8,6 +8,16 @@
 <title>Panel del pesebre · Hecho con el Alma</title>
 <link rel="stylesheet" href="/pesebre/estilo.css">
 <style>
+  .landing main{width:min(100% - 24px,900px)}
+  #panel{display:grid;gap:14px}
+  .landing section.bloque{padding:24px 20px}
+  .landing h2{margin:4px 0 10px}
+  .portada{padding:18px 16px 14px}
+  .portada .logo{width:clamp(84px,22vw,108px);margin-bottom:8px}
+  .portada .nombre{font-size:clamp(1.4rem,6.4vw,2rem)}
+  .landing .t{background:rgba(251,247,239,.9);border-color:rgba(179,126,44,.45)}
+  .landing article{background:rgba(251,247,239,.92);border:1px solid rgba(179,126,44,.45);box-shadow:0 10px 22px -16px rgba(43,36,22,.4)}
+  .landing .t b{color:var(--oliva)}
   main{width:min(100% - 24px,900px);margin:0 auto;padding-bottom:60px}
   h2{font-size:1.6rem;margin:22px 0 10px}
   .tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
@@ -29,10 +39,16 @@
   .etiqueta{display:inline-block;font-size:.72rem;border:1px solid var(--oro);border-radius:999px;padding:1px 9px;color:var(--oro-osc)}
 </style>
 </head>
-<body>
-<div class="marca">Hecho con el Alma · Panel del pesebre</div>
+<body class="landing panel">
+<div class="escena" aria-hidden="true"></div>
+<header class="portada">
+  <img class="logo" src="/pesebre/img/logo.webp" alt="" width="400" height="400">
+  <span class="nombre">HECHO <small>CON EL</small> ALMA</span>
+  <p class="lema">Panel del pesebre · Acceso privado</p>
+</header>
 <main>
-  <form id="entrar" style="max-width:420px;margin:30px auto">
+  <form id="entrar" class="tarjeta" style="max-width:420px;margin:10px auto;padding:26px 22px">
+    <p class="sobre" style="text-align:center">Acceso para el equipo</p>
     <label class="campo" for="clave">Tu clave de acceso</label>
     <input type="password" id="clave" autocomplete="current-password" required>
     <p style="margin-top:14px;text-align:center"><button class="boton" type="submit">Entrar</button></p>
@@ -41,6 +57,8 @@
 
   <div id="panel" hidden>
     <p id="saludo"></p>
+  <section class="tarjeta bloque">
+    <p class="sobre">Resumen</p>
     <h2>Demanda</h2>
     <p class="ayuda">«Declarado» es lo que la persona escribió. «Confirmado» es lo que una socia verificó conversando. Un registro no es una venta.</p>
     <div class="tarjetas" id="indicadores"></div>
@@ -50,6 +68,9 @@
       <button type="button" class="mini" id="guardar-inversion">Guardar inversión</button>
     </div>
 
+  </section>
+  <section class="tarjeta bloque">
+    <p class="sobre">Seguimiento</p>
     <h2>Interesados</h2>
     <div class="barra">
       <input type="search" id="buscar" placeholder="Buscar nombre o número" aria-label="Buscar">
@@ -60,6 +81,7 @@
       <button type="button" class="mini" id="salir">Salir</button>
     </div>
     <div id="lista"></div>
+  </section>
   </div>
 </main>
 <script src="/pesebre/config.js"></script>
