@@ -2,6 +2,10 @@
   "functions": {
     "api/page.js": { "includeFiles": "index.html" }
   },
+  "redirects": [
+    { "source": "/qr/plataforma", "destination": "https://www.hechoconelalma.shop/", "permanent": false },
+    { "source": "/qr/instagram", "destination": "https://www.instagram.com/hechoconelalma.uy/", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/obra/:slug", "destination": "/api/page?type=obra&slug=:slug" },
     { "source": "/historias/:slug", "destination": "/api/page?type=historia&slug=:slug" },
