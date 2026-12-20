@@ -87,6 +87,7 @@ footer a{margin:0 8px}
 .landing h1{font-size:clamp(1.9rem,8vw,2.6rem)}
 .destacada .bajada{font-family:var(--serif);font-weight:500;font-size:clamp(1.14rem,4.7vw,1.32rem);color:var(--suave);margin:12px 0 18px}
 .landing .interes{padding:14px 0 0;scroll-margin-top:8px}
+.landing .contacto{padding:24px 20px}
 .landing form{background:rgba(250,245,236,.93);border-color:rgba(179,126,44,.55)}
 .landing .sobre{letter-spacing:.24em}
 .landing .galeria{grid-template-columns:repeat(2,1fr);gap:10px}
