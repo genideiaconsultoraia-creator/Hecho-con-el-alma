@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var C = window.PESEBRE, $ = function (id) { return document.getElementById(id); };
-  var q = new URLSearchParams(location.search), inicio = Date.now();
+  var q = new URLSearchParams(location.search);
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   if (C.revision) $('aviso').hidden = false;
 
@@ -46,59 +46,16 @@
 
   medir('vista');
   document.querySelectorAll('[data-cta]').forEach(function (a) {
-    a.addEventListener('click', function () { if (!hechos.cta) pixel('trackCustom', 'pesebre_cta'); medir('cta'); });
+    a.addEventListener('click', function () { if (!hechos.cta) { pixel('trackCustom', 'pesebre_cta'); pixel('track', 'Contact'); } medir('cta'); });
   });
 
-  var form = $('form'), error = $('error'), boton = $('enviar');
-  form.addEventListener('input', function () { if (!hechos.inicio_form) pixel('trackCustom', 'pesebre_inicio_form'); medir('inicio_form'); });
-  $('conversar').addEventListener('change', function () { $('importe').disabled = this.checked; if (this.checked) $('importe').value = ''; });
-
-  function mostrar(msg, campo) {
-    error.textContent = msg;
-    error.hidden = false;
-    var caja = campo && form.querySelector('[data-campo="' + campo + '"]');
-    if (!caja) return;
-    caja.classList.add('invalido');
-    var p = document.createElement('p');
-    p.className = 'error aqui'; p.textContent = msg;
-    caja.appendChild(p);
-    caja.scrollIntoView({ block: 'center' });
-    var i = caja.querySelector('input,textarea'); if (i) i.focus({ preventScroll: true });
-  }
-
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    error.hidden = true;
-    form.querySelectorAll('.error.aqui').forEach(function (p) { p.remove(); });
-    form.querySelectorAll('.invalido').forEach(function (c) { c.classList.remove('invalido'); });
-    var f = new FormData(form);
-    boton.disabled = true; boton.textContent = 'Enviando…';
-    api({
-      accion: 'interes', sesion: sesion, utm: utm, ad_id: adId, demora_ms: Date.now() - inicio, sitio_web: f.get('sitio_web'),
-      nombre: f.get('nombre'), whatsapp: f.get('whatsapp'), email: f.get('email'), motivaciones: f.getAll('motivaciones'),
-      motivo_extra: f.get('motivo_extra'), importe: f.get('importe'), prefiere_conversar: f.get('prefiere_conversar') === 'on',
-      nivel_interes: f.get('nivel_interes'), comentarios: f.get('comentarios'), consentimiento: f.get('consentimiento') === 'on'
-    }).then(function (j) {
-      // La conversión se informa solo cuando el registro quedó guardado. No viaja ningún dato del formulario.
-      var enviado; try { enviado = localStorage.getItem('pesebre_lead'); localStorage.setItem('pesebre_lead', j.id); } catch (e) {}
-      if (enviado !== j.id) pixel('track', 'Lead', j.id);
-      medir('envio');
-      $('bloque-form').hidden = true;
-      $('gracias').hidden = false;
-      $('gracias').focus({ preventScroll: true });
-      $('gracias').scrollIntoView({ block: 'start' });
-      $('fijo').hidden = true;
-    }).catch(function (e) { mostrar(e.message, e.campo); })
-      .then(function () { boton.disabled = false; boton.textContent = 'Registrar mi interés'; });
-  });
-
-  // Botón fijo en celular: aparece al pasar la portada y se esconde sobre el formulario.
+  // Botón fijo en celular: aparece al pasar la portada y se esconde sobre el bloque de contacto.
   if ('IntersectionObserver' in window) {
     var visto = {};
     var obs = new IntersectionObserver(function (es) {
       es.forEach(function (e) { visto[e.target.id || 'hero'] = e.isIntersecting; });
       $('fijo').classList.toggle('ver', !visto.hero && !visto.interes);
     });
-    obs.observe(document.querySelector('.hero')); obs.observe($('interes'));
+    obs.observe(document.querySelector('.destacada')); obs.observe($('interes'));
   }
 })();
