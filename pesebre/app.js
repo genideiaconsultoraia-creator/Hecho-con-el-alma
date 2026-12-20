@@ -56,6 +56,6 @@
       es.forEach(function (e) { visto[e.target.id || 'hero'] = e.isIntersecting; });
       $('fijo').classList.toggle('ver', !visto.hero && !visto.interes);
     });
-    obs.observe(document.querySelector('.destacada')); obs.observe($('interes'));
+    obs.observe(document.querySelector('[data-cta="hero"]')); obs.observe($('interes'));
   }
 })();
